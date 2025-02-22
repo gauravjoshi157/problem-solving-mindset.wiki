@@ -13,7 +13,45 @@ The Scheduling Assistant is a productivity tool designed to manage calendars, re
 - Google Calendar synchronization
 - Modular design with reusable components
 
-## 3. **Step-by-Step Implementation Guide**
+## 3. **Functionalities from User Perspective**
+- **Event Management:** Users can add, view, update, and delete events with optional Google Calendar sync.
+- **Conflict Detection:** Automated alerts when scheduling conflicts arise.
+- **Meeting Rescheduling:** Suggests optimal rescheduling times to prevent overlaps.
+- **Notifications:** Email reminders for upcoming events.
+- **Google Calendar Integration:** Syncs events bi-directionally with Google Calendar.
+- **User-Friendly Interface:** Simple UI with clearly labeled buttons and fields.
+
+## 4. **Execution Flowchart**
+**Flowchart Overview:**
+1. **User Login/Start:** User opens the app and logs in.
+2. **Main Menu:** Options: Manage Events, View Calendar, Sync with Google Calendar, Settings.
+3. **Event Management:** Add, view, update, or delete events.
+   - **Conflict Checker:** Checks for overlaps before adding or updating an event.
+4. **Google Calendar Sync:**
+   - **Authenticate:** User grants permissions for Google Calendar.
+   - **Sync Data:** Events are synced to and from Google Calendar.
+5. **Notification Service:** Email reminders are sent based on event times.
+6. **Exit or Continue:** User logs out or continues managing events.
+
+```plaintext
+[User Login/Start] → [Main Menu]
+    |            ↘
+    |          [Manage Events]
+    |               |→ [Conflict Checker]
+    |               |    ↘
+    |               |  [Event Saved]
+    |               ↓
+    |          [Google Calendar Sync]
+    |               |→ [Authenticate]
+    |               |    ↘
+    |               |  [Sync Data]
+    |               ↓
+    |          [Notification Service]
+    |               ↓
+    |          [Exit or Continue]
+```
+
+## 5. **Step-by-Step Implementation Guide**
 
 ### **Phase 1: Foundation (Days 1-4)**
 
@@ -101,7 +139,7 @@ The Scheduling Assistant is a productivity tool designed to manage calendars, re
 
 ---
 
-## 4. **File Structure**
+## 6. **File Structure**
 
 ```plaintext
 SchedulingAssistant/
@@ -127,7 +165,7 @@ SchedulingAssistant/
 
 ---
 
-## 5. **Core Classes and Methods**
+## 7. **Core Classes and Methods**
 
 - **`DatabaseHandler`**: Handles database operations.
 - **`EventScheduler`**: Manages events (CRUD operations).
@@ -138,7 +176,7 @@ SchedulingAssistant/
 
 ---
 
-## 6. **Future Library Usage**
+## 8. **Future Library Usage**
 
 - **Frontend:** `flask` or `fastapi` for web UI.
 - **Database:** `SQLAlchemy` for advanced operations.
@@ -150,4 +188,8 @@ SchedulingAssistant/
 ---
 
 This revised plan integrates Google Calendar functionality, ensuring robust synchronization of events, meetings, and rescheduling for long-term usability and scalability.
+
+
+
+
 

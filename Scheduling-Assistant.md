@@ -1,8 +1,23 @@
-# AI-Powered Meeting Scheduling Chatbot Project Plan
+# Meeting Scheduling Chatbot MVP - Minimum Viable Product
 
-## Introduction
+This document outlines the scope and functionality of the Minimum Viable Product (MVP) for the AI-Powered Meeting Scheduling Chatbot. The MVP will focus on the core features required for scheduling meetings, demonstrating the basic viability of the concept.
 
-This project aims to develop an intelligent meeting scheduling chatbot that streamlines the process of organizing and managing meetings. By leveraging the power of Natural Language Processing (NLP) and integrating with existing calendar services, the chatbot will provide a user-friendly and efficient solution for scheduling and rescheduling meetings. The system combines the FastAPI web framework, SQLite database, LLaMA large language model, LangChain framework, and Google Calendar API to create a seamless and automated meeting management experience.
+## MVP Goal
+
+The primary goal of the MVP is to demonstrate the feasibility and value of the meeting scheduling chatbot concept.  This will be achieved by providing a simplified, but functional, version that allows users to schedule meetings via natural language and have them stored in a local SQLite database.  Google Calendar integration and sophisticated AI capabilities will be deferred to later iterations.
+
+## Core Functionality (MVP Scope)
+
+The MVP will include the following core functionalities:
+
+1.  **Basic Natural Language Input:** The chatbot will accept simple natural language requests for scheduling meetings, such as:
+    *   "Schedule a meeting with [Name] tomorrow at [Time]"
+    *   "Meet [Name] [Day] at [Time]"
+    *   The system will only be able to extract name, date and time. Description will be added later
+2.  **Meeting Scheduling:**  The chatbot will schedule meetings based on the parsed user input.
+3.  **SQLite Database Storage:** Meeting details (attendee, start time, end time, title - defaulting to "Meeting") will be stored in a local SQLite database.
+4.  **Confirmation Message:** The chatbot will provide a confirmation message to the user after a meeting is successfully scheduled.
+5.  **Simple Listing of Meetings:** The chatbot will be able to display a list of scheduled meetings (e.g., "Show me my meetings.").
 
 ## User's Perspective
 

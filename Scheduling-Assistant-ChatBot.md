@@ -64,181 +64,86 @@ The chatbot MUST:
 *   Error handling and informative messages returned as API responses.
 *   Well-structured, commented code adhering to FastAPI conventions.
 
-## 5. Development Phases (16 Days - Adjusted): Detailed Implementation Days (with Method & Parameter Hints)
+## 5. Development Phases (23 Days - Adjusted): Detailed Implementation Days (with Method & Parameter Hints)
 
-*   **Phase 1: Project Setup and Google Calendar API (Days 1-3)**
+*   **Phase 1: Project Setup and Google Calendar API (Days 1-5)**
 
-    *   **Overall Goal:** Establish the development environment, gain proficiency in interacting with the Google Calendar API, and set up the basic FastAPI structure.
+    *   **Day 1-2: Environment Setup and Authentication**
+        *   *Tasks:* Project directory creation, Git initialization, virtual environment setup and activation, installation of required Python packages (`google-api-python-client`, `google-auth-httplib2`, `google-auth-oauthlib`, `python-dotenv`, `transformers`, `fastapi`, `uvicorn`, `pydantic`), `.gitignore` file configuration, GitHub repository linking, and Google Calendar API authentication configuration through the Google Cloud Console.
+        *   *Deliverables:* A working virtual environment with all necessary packages installed, a `.gitignore` file configured, a successfully authenticated connection to the Google Calendar API, and a basic FastAPI application structure.
 
-    *   **Day 1: Environment Setup and Authentication**
-        *   *Tasks:*
-            *   Create project directory and initialize a Git repository.
-            *   Set up and activate a virtual environment.
-            *   Install required Python packages (`google-api-python-client`, `google-auth-httplib2`, `google-auth-oauthlib`, `python-dotenv`, `transformers`, `fastapi`, `uvicorn`, `pydantic`).
-            *   Create a `.gitignore` file and add sensitive files.
-            *   Create a GitHub repository and link it to your local repository.
-            *   Configure authentication with the Google Calendar API using the Google Cloud Console.
-        *   *Deliverables:*
-            *   A working virtual environment with all necessary packages installed.
-            *   A `.gitignore` file configured to prevent sensitive data from being committed.
-            *   Successfully authenticated connection to the Google Calendar API.
-            *   A basic FastAPI application structure.
+    *   **Day 3-4: Basic Calendar Operations (Read/Write) and FastAPI Integration**
+        *   *Tasks:* Exploration of the Google Calendar API documentation, implementation of `list_events(calendar_id="primary")` for listing upcoming events, implementation of `create_event(calendar_id="primary", event_data: dict)` for creating a basic test event, and creation of FastAPI endpoints using `app.get("/events")` and `app.post("/events")` to expose the `list_events` and `create_event` functionalities, respectively.
+        *   *Deliverables:* Functionality to list upcoming events in the Google Calendar (accessible via a FastAPI endpoint) and functionality to create a test event programmatically (accessible via a FastAPI endpoint).
 
-    *   **Day 2: Basic Calendar Operations (Read/Write) and FastAPI Integration**
-        *   *Tasks:*
-            *   Explore the Google Calendar API documentation.
-            *   Implement `list_events(calendar_id="primary")` to list upcoming events. Consider adding parameters for `max_results` and `time_min`.
-            *   Implement `create_event(calendar_id="primary", event_data: dict)` to create a basic test event. The `event_data` dict should contain the event title, start time, end time, and description.
-            *   Create FastAPI endpoints using `app.get("/events")` to expose `list_events` and `app.post("/events")` to expose `create_event`.
-        *   *Deliverables:*
-            *   Functionality to list upcoming events in your Google Calendar (accessible via a FastAPI endpoint).
-            *   Functionality to create a test event programmatically (accessible via a FastAPI endpoint).
+    *   **Day 5: Code Refactoring, Error Handling, and Pydantic Models**
+        *   *Tasks:* Code refactoring for improved organization and readability, implementation of `try...except` blocks for error handling, secure storage of API credentials in a `.env` file, and definition of Pydantic models for request and response data (`EventCreateRequest`, `EventResponse`).
+        *   *Deliverables:* Well-structured and modular code, robust error handling, secure credentials, and Pydantic models for data validation and API interactions.
 
-    *   **Day 3: Code Refactoring, Error Handling, and Pydantic Models**
-        *   *Tasks:*
-            *   Refactor code for better organization and readability.
-            *   Implement `try...except` blocks.
-            *   Move API credentials to a `.env` file.
-            *   Define Pydantic models for request and response data:
-                *   `EventCreateRequest(title: str, start_time: datetime, end_time: datetime, description: str = None)`
-                *   `EventResponse(id: str, title: str, start_time: datetime, end_time: datetime, description: str = None)`
-        *   *Deliverables:*
-            *   Well-structured and modular code.
-            *   Robust error handling.
-            *   Secure credentials.
-            *   Pydantic models for data validation and API interactions.
+*   **Phase 2: LLaMA Integration and Intent Recognition (Days 6-9)**
 
-*   **Phase 2: LLaMA Integration and Intent Recognition (Days 4-6)**
+    *   **Day 6-7: LLaMA Setup and Basic Interaction**
+        *   *Tasks:* Obtain access to the LLaMA model, load the LLaMA model and tokenizer, and implement the `generate_text(prompt: str)` function for interacting with LLaMA.
+        *   *Deliverables:* Successfully loaded LLaMA model and tokenizer and a `generate_text` function for sending prompts and receiving responses from LLaMA.
 
-    *   **Overall Goal:** Integrate LLaMA and implement intent recognition to understand user requests.
+    *   **Day 8: Intent Recognition - Prompt Engineering and Data Collection**
+        *   *Tasks:* Design effective prompts for intent classification by clearly defining the user input and instructing LLaMA to categorize the intent into predefined categories. Create a dataset of sample user inputs with their corresponding intents for training and evaluation purposes.
+        *   *Deliverables:* Effective intent recognition prompts and a comprehensive intent classification dataset.
 
-    *   **Day 4: LLaMA Setup and Basic Interaction**
-        *   *Tasks:*
-            *   Obtain access to LLaMA.
-            *   Load the LLaMA model and tokenizer.
-            *   Implement `generate_text(prompt: str)` to interact with LLaMA.
-        *   *Deliverables:*
-            *   Loaded LLaMA model and tokenizer.
-            *   `generate_text` function to send prompts and receive responses.
+    *   **Day 9: Advanced Prompt Engineering and FastAPI Integration**
+        *   *Tasks:* Experiment with prompts tailored for fuzzy matching and handling incomplete information to enhance the LLM's ability to understand ambiguous or partial user inputs. Implement a FastAPI endpoint `app.post("/intent")` to receive user input and return the recognized intent using the `generate_text` function. Define Pydantic models for request and response data (`IntentRequest`, `IntentResponse`).
+        *   *Deliverables:* Fuzzy matching and incomplete information prompts and a FastAPI endpoint for intent recognition.
 
-    *   **Day 5: Intent Recognition - Prompt Engineering and Data Collection**
-        *   *Tasks:*
-            *   Design prompts for intent classification. The prompt should include the user input and ask LLaMA to classify the intent into a predefined category.
-            *   Create a dataset of sample user inputs and their corresponding intents (e.g., "Create", "Reschedule", "Delete").
-        *   *Deliverables:*
-            *   Effective intent recognition prompts.
-            *   Intent classification dataset.
+*   **Phase 3: Event Extraction and Smart Suggestions (Days 10-14)**
 
-    *   **Day 6: Advanced Prompt Engineering and FastAPI Integration**
-        *   *Tasks:*
-            *   Experiment with prompts for fuzzy matching and incomplete information.
-            *   Implement a FastAPI endpoint `app.post("/intent")` that receives user input and returns the recognized intent using `generate_text` function.
-            *   Define Pydantic models for request and response data:
-                *   `IntentRequest(text: str)`
-                *   `IntentResponse(intent: str)`
-        *   *Deliverables:*
-            *   Fuzzy matching and incomplete information prompts.
-            *   FastAPI endpoint for intent recognition.
+    *   **Day 10-11: Event Extraction - JSON Format and Data Validation**
+        *   *Tasks:* Design a structured prompt to extract event details in JSON format. Implement the `extract_event_details(text: str) -> dict` function to parse the JSON and return a dictionary containing the event's title, date, time, duration, attendees, and location. Use Pydantic models for data validation to ensure the integrity and correctness of extracted event details.
+        *   *Deliverables:* A well-defined JSON extraction prompt, a functional `extract_event_details` function, and Pydantic models for robust data validation.
 
-*   **Phase 3: Event Extraction and Smart Suggestions (Days 7-9)**
+    *   **Day 12-13: Smart Suggestions (Part 1) - Availability Checking**
+        *   *Tasks:* Implement the `get_availability(calendar_id: str, start_time: datetime, end_time: datetime) -> list` function to query the Google Calendar API for availability, and implement the `is_time_available(calendar_id: str, start_time: datetime, end_time: datetime) -> bool` function to determine whether a specific time slot is available.
+        *   *Deliverables:* Fully functional `get_availability` and `is_time_available` functions for checking calendar availability.
 
-    *   **Overall Goal:** Extract event details from user input and implement smart suggestions.
+    *   **Day 14: Smart Suggestions (Part 2) - LLaMA Integration and FastAPI**
+        *   *Tasks:* Integrate the availability checking functionality with the LLaMA model to enable smart suggestions for alternative meeting times. Design prompts to guide LLaMA in generating natural language suggestions for meeting times. Create a FastAPI endpoint `app.post("/suggestions")` to expose the smart suggestion functionality.
+        *   *Deliverables:* Seamless integration of LLaMA with availability checking, LLaMA-powered generation of smart suggestions, and a FastAPI endpoint for accessing the smart suggestion functionality.
 
-    *   **Day 7: Event Extraction - JSON Format and Data Validation**
-        *   *Tasks:*
-            *   Design a prompt to extract event details in JSON format.
-            *   Implement `extract_event_details(text: str) -> dict` to parse the JSON and return a dictionary containing the event title, date, time, duration, attendees, and location.
-            *   Use Pydantic models (e.g., `EventDetails`) for data validation.
-        *   *Deliverables:*
-            *   JSON extraction prompt.
-            *   `extract_event_details` function.
-            *   Pydantic models for data validation.
+*   **Phase 4: Connecting the Pieces (Days 15-18)**
 
-    *   **Day 8: Smart Suggestions (Part 1) - Availability Checking**
-        *   *Tasks:*
-            *   Implement `get_availability(calendar_id: str, start_time: datetime, end_time: datetime) -> list` to query the Google Calendar API for availability.
-            *   Implement `is_time_available(calendar_id: str, start_time: datetime, end_time: datetime) -> bool`.
-        *   *Deliverables:*
-            *   `get_availability` function.
-            *   `is_time_available` function.
+    *   **Day 15-16: System Integration - LLaMA, Calendar, Intent Recognition, FastAPI**
+        *   *Tasks:* Connect all components within the FastAPI application to create a unified system. Create a workflow that processes user input, identifies intent, extracts event details, checks availability, generates suggestions, and updates the calendar accordingly.
+        *   *Deliverables:* A fully integrated system accessible through the FastAPI API.
 
-    *   **Day 9: Smart Suggestions (Part 2) - LLaMA Integration and FastAPI**
-        *   *Tasks:*
-            *   Integrate availability checking with LLaMA.
-            *   Design prompts to have LLaMA generate natural language suggestions for alternative meeting times.
-            *   Create a FastAPI endpoint `app.post("/suggestions")` to expose the smart suggestion functionality.
-        *   *Deliverables:*
-            *   LLaMA-powered suggestions.
-            *   FastAPI endpoint for smart suggestions.
+    *   **Day 17: User Confirmation and Context Awareness**
+        *   *Tasks:* Implement a user confirmation step within the FastAPI application to ensure that users review and approve event details before changes are made. Implement context awareness by storing conversation history and including it in prompts to LLaMA to enable more natural and coherent conversations.
+        *   *Deliverables:* A functional user confirmation step and a context-aware chatbot.
 
-*   **Phase 4: Connecting the Pieces (Days 10-12)**
+    *   **Day 18: Refactoring and Code Quality**
+        *   *Tasks:* Refactor the codebase to improve code quality, readability, and maintainability. Add comprehensive comments to explain the purpose and functionality of various code sections. Begin writing unit tests to ensure the reliability and correctness of the code.
+        *   *Deliverables:* A maintainable codebase with high code quality, comprehensive comments, and a set of initial unit tests.
 
-    *   **Overall Goal:** Integrate all components into a functional chatbot API.
+*   **Phase 5: Meeting Time Finder (Days 19-21)**
 
-    *   **Day 10: System Integration - LLaMA, Calendar, Intent Recognition, FastAPI**
-        *   *Tasks:*
-            *   Connect all components within the FastAPI application.
-            *   Create a workflow that processes user input, identifies intent, extracts event details, checks availability, generates suggestions, and updates the calendar.  The main function is to define a route in fastAPI.
-        *   *Deliverables:*
-            *   A fully integrated system accessible through the FastAPI API.
+    *   **Day 19-20: Meeting Time Finder - Algorithm Design**
+        *   *Tasks:* Design the `find_optimal_meeting_time(attendees: List[str], date_range: Tuple[datetime, datetime], duration: timedelta)` algorithm to identify the best meeting time considering factors such as attendee availability, meeting duration, and working hours.
+        *   *Deliverables:* A well-defined and efficient Meeting Time Finder algorithm.
 
-    *   **Day 11: User Confirmation and Context Awareness**
-        *   *Tasks:*
-            *   Implement a user confirmation step using FastAPI to handle responses.
-            *   Implement context awareness by storing conversation history (e.g., in a dictionary) and including it in prompts to LLaMA.  Create `ConversationState` class with properties like: `user_id: str`, `last_intent: str = None`, `last_event_details: dict = None`, `conversation_history: List[str] = []`
-        *   *Deliverables:*
-            *   User confirmation step.
-            *   Context-aware chatbot.
+    *   **Day 21: Meeting Time Finder - LLaMA Integration and FastAPI Endpoint**
+        *   *Tasks:* Integrate the Meeting Time Finder algorithm with the LLaMA model to provide a user-friendly interface for presenting meeting time options. Design prompts to guide LLaMA in presenting the top meeting time options to the user. Create a FastAPI endpoint `app.post("/find_meeting")` to expose the Meeting Time Finder functionality through the API.
+        *   *Deliverables:* Seamless integration of LLaMA with the Meeting Time Finder algorithm, a user-friendly presentation of meeting time options, and a FastAPI endpoint for accessing the Meeting Time Finder functionality.
 
-    *   **Day 12: Refactoring and Code Quality**
-        *   *Tasks:*
-            *   Refactor code.
-            *   Add comments.
-            *   Write unit tests.
-        *   *Deliverables:*
-            *   Maintainable codebase.
+*   **Phase 6: Testing, Deployment, and Documentation (Days 22-23)**
 
-*   **Phase 5: Meeting Time Finder (Days 13-14)**
+    *   **Day 22: Testing and Optimization**
+        *   *Tasks:* Conduct comprehensive testing of all FastAPI endpoints and core logic to identify and fix bugs or performance bottlenecks. Begin optimizing LLaMA inference for faster response times using techniques like caching or quantization.
+        *   *Deliverables:* A fully tested and partially optimized chatbot API.
 
-    *   **Overall Goal:** Implement the Meeting Time Finder feature within the FastAPI application.
+    *   **Day 23: Documentation and Deployment**
+        *   *Tasks:* Write comprehensive documentation for the FastAPI API using tools like Swagger or ReDoc to provide clear instructions for API usage. Deploy the FastAPI application to a cloud platform such as Heroku, AWS, or Google Cloud.
+        *   *Deliverables:* Comprehensive API documentation and a deployed and accessible chatbot API.
 
-    *   **Day 13: Meeting Time Finder - Algorithm Design**
-        *   *Tasks:*
-            *   Design `find_optimal_meeting_time(attendees: List[str], date_range: Tuple[datetime, datetime], duration: timedelta)` algorithm.
-            *   Consider factors such as attendee availability, meeting duration, and working hours (you might need to add a parameter for working hours).
-        *   *Deliverables:*
-            *   Meeting Time Finder algorithm.
 
-    *   **Day 14: Meeting Time Finder - LLaMA Integration and FastAPI Endpoint**
-        *   *Tasks:*
-            *   Integrate the Meeting Time Finder algorithm with LLaMA.
-            *   Design prompts to have LLaMA present the top meeting time options.
-            *   Create a FastAPI endpoint `app.post("/find_meeting")` to expose this functionality.
-        *   *Deliverables:*
-            *   LLaMA-powered presentation of meeting time options.
-            *   FastAPI endpoint for the Meeting Time Finder.
-
-*   **Phase 6: Testing, Deployment, and Documentation (Days 15-16)**
-
-    *   **Overall Goal:** Finalize the chatbot API, test it thoroughly, and deploy it.
-
-    *   **Day 15: Testing and Optimization**
-        *   *Tasks:*
-            *   Conduct comprehensive testing of all FastAPI endpoints and core logic.
-            *   Identify and fix any bugs or performance bottlenecks.
-            *   Optimize LLaMA inference for faster response times (consider techniques like caching or quantization).
-        *   *Deliverables:*
-            *   Fully tested and optimized chatbot API.
-
-    *   **Day 16: Documentation and Deployment**
-        *   *Tasks:*
-            *   Write comprehensive documentation for the FastAPI API (using tools like Swagger or ReDoc).
-            *   Deploy the FastAPI application to a cloud platform (e.g., Heroku, AWS, Google Cloud).
-        *   *Deliverables:*
-            *   Comprehensive API documentation.
-            *   Deployed and accessible chatbot API.
-
-## 6. Business and Monetization Strategy (Future - Not for MVP+)
+## 6. Business and Monetization Strategy 
 
 *   Freemium Model
 *   Subscription Model
@@ -254,8 +159,8 @@ The chatbot MUST:
 
 ## 8. Timeline and Effort
 
-*   Total Time: 16 working days (likely requires significant extension due to the complexity of LLaMA and FastAPI).
-*   Daily Effort: Expect to dedicate at least 10-12 hours per day. This requires substantial expertise in Python, APIs, LLMs, and web development.
+*   Total Time: 23 working days (likely requires significant extension due to the complexity of LLaMA and FastAPI).
+*   Daily Effort: Expect to dedicate at least 7 hours per day. This requires substantial expertise in Python, APIs, LLMs, and web development.
 
 ## Proposed Folder Structure
 

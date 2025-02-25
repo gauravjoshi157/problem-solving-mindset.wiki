@@ -1,4 +1,4 @@
-**Project:** Smart and Personalized Scheduling Assistant using LLAMA 3 and FastAPI (Scheduling ONLY)
+**Project:** Smart and Personalized Scheduling Assistant using LLAMA 3 and FastAPI 
 
 **1. Vision & Core Offering:**
 

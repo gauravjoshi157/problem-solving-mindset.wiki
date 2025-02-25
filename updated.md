@@ -1,5 +1,3 @@
-Okay, let's revert to the original scope, removing the cover letter feature. We'll go back to focusing on the smart and personalized scheduling assistant.
-
 **Project:** Smart and Personalized Scheduling Assistant using LLAMA 3 and FastAPI (Scheduling ONLY)
 
 **1. Vision & Core Offering:**
@@ -136,5 +134,3 @@ Okay, let's revert to the original scope, removing the cover letter feature. We'
 *   Total: 16 Days
 *   Per Phase: 4 Days
 *   7 Hours per day: 112 Hours
-
-We are back to the original scope. Let me know if you have any questions.
